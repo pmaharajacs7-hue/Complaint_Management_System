@@ -7,7 +7,11 @@ import { logout } from "./actions";
 export const metadata: Metadata = {
   title: "கிராம குறைதீர்ப்பு மையம்",
   description: "கிராம மக்கள் தங்கள் குறைகளை ஊராட்சி தலைவருக்குத் தெரிவிக்கும் இணையதளம்",
+  verification: {
+    google: "e9R8x5FGOQnxb3tUNjCQKspqJxTTAVB8q8cwnUrz-BM",
+  },
 };
+
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
