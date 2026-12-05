@@ -1,0 +1,43 @@
+import type { Metadata, Viewport } from "next";
+import Link from "next/link";
+import "./globals.css";
+import { getSession } from "@/lib/session";
+import { logout } from "./actions";
+
+export const metadata: Metadata = {
+  title: "கிராம குறைதீர்ப்பு மையம்",
+  description: "கிராம மக்கள் தங்கள் குறைகளை ஊராட்சி தலைவருக்குத் தெரிவிக்கும் இணையதளம்",
+};
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const session = await getSession();
+  return (
+    <html lang="ta">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;700&display=swap"
+        />
+      </head>
+      <body>
+        <header className="topbar">
+          <div className="wrap">
+            <Link href={session?.role === "president" ? "/president" : session ? "/user" : "/"}>
+              கிராம குறைதீர்ப்பு மையம்
+            </Link>
+            {session && (
+              <form action={logout}>
+                <button type="submit">வெளியேறு</button>
+              </form>
+            )}
+          </div>
+        </header>
+        <main className="wrap">{children}</main>
+      </body>
+    </html>
+  );
+}
