@@ -5,13 +5,13 @@ import { getSession } from "@/lib/session";
 import { logout } from "./actions";
 
 export const metadata: Metadata = {
-  title: "கிராம குறைதீர்ப்பு மையம்",
-  description: "கிராம மக்கள் தங்கள் குறைகளை ஊராட்சி தலைவருக்குத் தெரிவிக்கும் இணையதளம்",
+  title: "Sekkarakudi Complaint Portal | கிராம குறைதீர்ப்பு மையம்",
+  description:
+    "Official online complaint portal for Sekkarakudi village. Residents can register complaints and track their resolution online.",
   verification: {
     google: "e9R8x5FGOQnxb3tUNjCQKspqJxTTAVB8q8cwnUrz-BM",
   },
 };
-
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
